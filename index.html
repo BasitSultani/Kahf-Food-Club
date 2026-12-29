@@ -1,0 +1,1489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f2">
+<title>Kahf Food Club</title>
+
+<style>
+:root{
+--orange:#ff4b19;
+--orange-dark:#e83d10;
+--black:#191919;
+--muted:#85838a;
+--line:#eee8e4;
+--cream:#fff8f2;
+--green:#21865b;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:#f3eee9;color:var(--black);
+font-family:Arial,sans-serif
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer;transition:transform .15s,filter .15s}
+button:active{transform:scale(.96);filter:brightness(.92)}
+.app{
+max-width:1180px;min-height:100vh;margin:auto;
+background:#fffdfb;padding-bottom:90px
+}
+.top{
+display:flex;align-items:center;gap:12px;padding:13px 5%;
+background:#fffdfb
+}
+.brandbox{flex:1;min-width:0}
+.brand{font-size:23px;font-weight:900}
+.brand span{color:var(--orange)}
+.address{
+display:block;border:0;background:none;padding:4px 0 0;
+text-align:left;max-width:100%
+}
+.address small{
+display:block;color:#888;font-size:10px;margin-bottom:4px
+}
+.address b{
+display:block;font-size:12px;overflow:hidden;
+text-overflow:ellipsis;white-space:nowrap;max-width:270px
+}
+.avatar{
+flex-shrink:0;width:43px;height:43px;border-radius:50%;
+border:0;background:#ffede5;overflow:hidden;font-size:21px;padding:0
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.page{display:none;padding:8px 5% 30px}
+.page.active{display:block;animation:fade .18s}
+@keyframes fade{
+from{opacity:.65;transform:translateY(3px)}
+to{opacity:1;transform:none}
+}
+
+/* ACCOUNT AND ORDERS */
+#ordersPage,#accountPage{
+background:#fff;
+min-height:calc(100vh - 150px);
+}
+#ordersPage .title,#accountPage .title{padding-top:17px}
+
+/* SEARCH */
+.searchrow{display:flex;gap:9px;margin:8px 0 18px}
+.searchbox{
+display:flex;align-items:center;gap:8px;flex:1;min-width:0;
+border:1px solid var(--line);border-radius:15px;
+padding:0 12px;background:white
+}
+.searchbox input{
+height:47px;flex:1;min-width:0;border:0;outline:0;background:transparent
+}
+.searchbox button{border:0;background:none;color:#777;font-size:20px}
+.filter{
+border:0;border-radius:14px;background:var(--orange);
+color:white;width:48px;font-size:21px
+}
+
+/* HERO */
+.hero{
+position:relative;
+isolation:isolate;
+overflow:hidden;
+min-height:215px;
+border-radius:22px;
+background:linear-gradient(110deg,#ff4b19,#ff7044);
+color:white;
+padding:24px;
+display:flex;
+align-items:center;
+}
+.hero-copy{
+width:62%;
+max-width:62%;
+min-width:0;
+position:relative;
+z-index:2;
+padding-right:18px;
+}
+.hero h1{
+font-size:clamp(25px,4vw,40px);
+line-height:1.1;
+margin:10px 0;
+}
+.hero p{
+font-size:13px;
+line-height:1.5;
+margin:10px 0;
+}
+.hero img{
+position:absolute;
+z-index:1;
+top:0;
+right:0;
+bottom:0;
+width:36%;
+height:100%;
+object-fit:cover;
+object-position:center;
+display:block;
+border-radius:0 22px 22px 0;
+}
+.eyebrow{font-size:10px;font-weight:bold;letter-spacing:1px}
+.pill{
+border:0;border-radius:25px;background:white;color:var(--orange);
+padding:12px 17px;font-weight:bold;margin-top:12px
+}
+
+/* HEADINGS */
+.head{
+display:flex;justify-content:space-between;align-items:end;margin:26px 0 13px
+}
+.head h2{font-size:21px;margin:0}
+.head small,.sub{
+font-size:10px;letter-spacing:1px;color:var(--orange);font-weight:bold
+}
+.link{border:0;background:none;color:var(--orange);font-weight:bold}
+
+/* CATEGORIES */
+.cats{
+display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px
+}
+.cat{
+border:0;background:white;border-radius:15px;padding:11px 4px;
+box-shadow:0 2px 10px #0000000a
+}
+.cat i{
+display:grid;place-items:center;font-style:normal;font-size:27px;
+width:55px;height:55px;border-radius:16px;background:#191919;
+color:white;margin:0 auto 7px
+}
+.cat b{font-size:11px}
+.cat:hover i{background:var(--orange)}
+
+/* FOOD GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px
+}
+.food{
+border:1px solid var(--line);border-radius:16px;overflow:hidden;
+background:white;min-width:0;cursor:pointer
+}
+.food img{
+width:100%;height:145px;object-fit:cover;display:block
+}
+.info{padding:10px}
+.info h3{font-size:13px;margin:0 0 5px}
+.meta{font-size:10px;color:#888;margin-bottom:9px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.price{font-size:13px;font-weight:bold}
+.times{font-size:11px;color:#999;margin-left:4px}
+.add{
+border:0;border-radius:20px;background:var(--orange);color:white;
+padding:8px 11px;font-size:11px;font-weight:bold
+}
+
+/* MENU */
+.title{padding:18px 0}
+.title h1{font-size:28px;margin:6px 0}
+.title p{font-size:13px;color:#888}
+.chips{
+display:flex;gap:8px;overflow-x:auto;padding:2px 1px 14px;
+scrollbar-width:none;scroll-behavior:smooth
+}
+.chips::-webkit-scrollbar{display:none}
+.chips button{
+white-space:nowrap;border:1px solid var(--line);background:white;
+border-radius:20px;padding:9px 14px;flex-shrink:0
+}
+.chips .on{background:var(--orange);color:white;border-color:var(--orange)}
+
+/* OFFERS */
+.offer{
+display:flex;gap:15px;align-items:center;background:#ffede5;
+border-radius:18px;padding:18px;margin:12px 0
+}
+.offer div{flex:1}
+.offer h2{font-size:28px;color:var(--orange);margin:8px 0}
+.offer p{font-size:13px;line-height:1.5}
+.offer img{width:36%;height:140px;object-fit:cover;border-radius:13px}
+
+/* CART */
+.cartline{
+display:grid;grid-template-columns:70px minmax(0,1fr) auto;
+gap:10px;align-items:start;border:1px solid var(--line);
+border-radius:14px;padding:10px;margin:10px 0;background:white
+}
+.cartline img{
+width:70px;height:70px;object-fit:cover;border-radius:10px
+}
+.cartline h3{font-size:13px;margin:2px 0 5px}
+.extras{font-size:11px;color:#777;line-height:1.5;margin-top:5px}
+.qty{
+display:flex;align-items:center;gap:8px;
+margin-top:8px;flex-wrap:wrap
+}
+.qty button{
+border:0;background:#ffede5;color:var(--orange);
+border-radius:50%;width:26px;height:26px;flex-shrink:0
+}
+.edit-item{
+display:block;
+border:0;background:#fff0e8;color:var(--orange);
+font-size:11px;font-weight:bold;border-radius:15px;padding:7px 10px;
+margin-top:8px
+}
+.summary{
+background:#fff1e9;padding:17px;border-radius:16px;margin-top:15px
+}
+.sum{display:flex;justify-content:space-between;margin:9px 0;font-size:14px}
+.sum.total{
+border-top:1px solid #e9d9d0;padding-top:12px;
+font-size:18px;font-weight:bold
+}
+.checkout{
+width:100%;border:0;background:var(--orange);color:white;
+padding:14px;border-radius:25px;font-weight:bold;margin-top:10px
+}
+.empty{
+text-align:center;padding:40px 10px;border:1px dashed #e7dcd4;
+border-radius:16px;color:#888;background:#fffdfb
+}
+.empty b{display:block;color:#222;margin:9px}
+
+/* PRODUCT DETAIL */
+.detailback{
+border:0;background:none;color:var(--orange);
+font-weight:bold;padding:8px 0 14px
+}
+.detailimg{width:100%;height:260px;object-fit:cover;border-radius:18px}
+.detail h1{font-size:25px;margin:14px 0 6px}
+.detailprice{font-size:20px;color:var(--orange);font-weight:bold}
+.desc{font-size:14px;color:#777;line-height:1.6;margin:12px 0}
+.extrasbox{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+.extra{display:flex;align-items:center;gap:9px;padding:10px 0;font-size:14px}
+.extra input{width:18px;height:18px;accent-color:var(--orange)}
+.extra span{margin-left:auto;font-weight:bold}
+.note{
+width:100%;padding:12px;border:1px solid #ddd;
+border-radius:11px;min-height:70px
+}
+.detailbar{display:flex;align-items:center;gap:12px;margin-top:15px}
+.detailbar .add{flex:1;padding:14px}
+
+/* ORDERS */
+.order-tools{
+display:flex;align-items:center;justify-content:space-between;gap:10px;
+background:#fff;border:1px solid #f0dfd3;border-radius:14px;
+padding:12px;margin:12px 0 15px;box-shadow:0 4px 15px #8c4b2410
+}
+.order-tools label{
+display:flex;align-items:center;gap:8px;font-size:13px;font-weight:bold
+}
+.order-tools input{width:18px;height:18px;accent-color:var(--orange)}
+.delete-selected{
+border:0;border-radius:18px;background:#ffe8e5;color:#d52f22;
+font-size:12px;font-weight:bold;padding:10px 13px
+}
+.delete-selected:disabled{opacity:.4;cursor:not-allowed}
+.order-card{
+background:rgba(255,255,255,.94);border:1px solid #f0e2d8;
+border-radius:17px;padding:16px;margin:12px 0;
+box-shadow:0 5px 18px rgba(120,70,35,.05)
+}
+.order-card-top{
+display:flex;align-items:center;gap:10px;
+justify-content:space-between;margin-bottom:13px
+}
+.order-select{
+width:19px;height:19px;accent-color:var(--orange);flex-shrink:0
+}
+.order-date{font-size:12px;color:#888}
+.order-total{
+font-size:16px;font-weight:900;color:var(--orange);
+margin-top:14px;padding-top:12px;border-top:1px solid #f0e4dc
+}
+.order-item{padding:10px 0 12px}
+.order-item-name{font-weight:800;font-size:14px;line-height:1.5}
+.order-item-extra{
+font-size:12px;color:#85838a;line-height:1.7;margin-top:3px
+}
+.order-item-extra .bullet{display:block;padding-left:3px}
+.order-item-note{
+font-size:12px;color:#85838a;font-style:italic;
+margin-top:4px;line-height:1.5
+}
+.order-item-total{
+font-size:13px;font-weight:800;margin-top:5px
+}
+.order-separator{
+border:0;border-top:1px solid #e8ded7;margin:9px 0 0
+}
+
+/* BOTTOM NAV */
+.bottom{
+position:fixed;z-index:9;bottom:0;left:50%;transform:translateX(-50%);
+width:min(1180px,100%);background:#171717;color:white;
+display:flex;justify-content:space-around;align-items:center;
+padding:9px 4% calc(9px + env(safe-area-inset-bottom));
+border-radius:16px 16px 0 0
+}
+.nav{
+border:0;background:none;color:#aaa;font-size:10px;min-width:45px
+}
+.nav span{display:block;font-size:23px;margin-bottom:3px}
+.nav.active{color:var(--orange)}
+.cartnav{
+position:relative;border:0;border-radius:50%;width:50px;height:50px;
+margin-top:-25px;background:#ffd000;color:#171717;font-size:22px;
+box-shadow:0 0 0 5px #171717
+}
+.badge{
+position:absolute;right:-8px;top:-8px;background:var(--orange);
+color:white;border:2px solid #171717;border-radius:20px;
+min-width:20px;height:20px;padding:0 4px;font-size:10px;
+display:grid;place-items:center;opacity:0;transform:scale(.5)
+}
+.badge.show{opacity:1;transform:scale(1);animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35)}}
+
+/* POPUP */
+.modalback{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(40,75,150,.42);
+backdrop-filter:blur(3px);
+-webkit-backdrop-filter:blur(3px);
+z-index:20;
+align-items:center;
+justify-content:center;
+padding:16px;
+overscroll-behavior:contain;
+touch-action:none;
+}
+.modalback.show{display:flex}
+.modal{
+background:white;
+width:min(450px,100%);
+padding:21px;
+border-radius:20px;
+max-height:85vh;
+overflow-y:auto;
+overflow-x:hidden;
+overscroll-behavior:contain;
+-webkit-overflow-scrolling:touch;
+touch-action:pan-y;
+box-shadow:0 15px 60px #0002;
+animation:rise .2s;
+}
+@keyframes rise{
+from{transform:translateY(20px);opacity:.5}
+to{transform:none;opacity:1}
+}
+.modal h2{font-size:21px;margin:0 0 8px}
+.modal p{font-size:13px;color:#777;line-height:1.5;margin-bottom:12px}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
+.field input,.field textarea{
+width:100%;border:1px solid #ddd;border-radius:10px;
+padding:12px;outline-color:var(--orange)
+}
+.actions{display:flex;gap:10px;margin-top:15px}
+.actions button{
+flex:1;border:0;border-radius:22px;padding:13px;font-weight:bold
+}
+.cancel{background:#eee}
+.confirm{background:var(--orange);color:white}
+
+/* PROFILE */
+.profile{
+background:linear-gradient(135deg,#fff0e7,#fff9f4);
+text-align:center;border-radius:17px;padding:20px
+}
+.profilephoto{
+width:100px;height:100px;margin:auto;border-radius:50%;overflow:hidden;
+background:#ffddd0;display:grid;place-items:center;font-size:40px
+}
+.profilephoto img{width:100%;height:100%;object-fit:cover}
+.profileactions{
+display:flex;justify-content:center;gap:8px;margin-top:12px
+}
+.profileactions button{
+border:0;border-radius:20px;padding:9px 13px;background:white;
+color:var(--orange);font-size:12px;font-weight:bold
+}
+.setting{
+width:100%;text-align:left;padding:16px;border:1px solid #f0e2d8;
+border-radius:13px;background:rgba(255,255,255,.9);
+margin-top:9px;box-shadow:0 3px 12px #8c4b2408
+}
+
+/* IMAGE ADJUSTMENT */
+.photo-preview{
+width:160px;height:160px;border-radius:50%;overflow:hidden;
+margin:15px auto;background:#eee
+}
+.photo-preview img{width:100%;height:100%;object-fit:cover;transform-origin:center}
+
+/* WELCOME SCREEN ANIMATIONS */
+.welcome{
+display:none;position:fixed;inset:0;z-index:40;
+background:linear-gradient(145deg,#fff5ef,#ffe6da);
+align-items:center;justify-content:center;padding:25px;
+opacity:0;
+}
+.welcome.show{
+display:flex;
+animation:welcomeOverlayIn .55s ease forwards;
+}
+.welcome.closing{
+animation:welcomeOverlayOut .45s ease forwards;
+}
+.welcomein{
+text-align:center;max-width:420px;width:100%;
+}
+.welcome.show .welcomein{
+animation:welcomeContentIn .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.welcome.closing .welcomein{
+animation:welcomeContentOut .4s ease forwards;
+}
+.welcome img{
+width:100%;height:245px;object-fit:cover;border-radius:22px;
+box-shadow:0 12px 30px #a94b2920;
+}
+.welcome h1{margin:22px 0 8px;font-size:29px}
+.welcome p{color:#777;line-height:1.5;font-size:14px}
+@keyframes welcomeOverlayIn{
+from{opacity:0}
+to{opacity:1}
+}
+@keyframes welcomeOverlayOut{
+from{opacity:1}
+to{opacity:0}
+}
+@keyframes welcomeContentIn{
+from{opacity:0;transform:translateY(35px) scale(.96)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes welcomeContentOut{
+to{opacity:0;transform:translateY(-25px) scale(.96)}
+}
+
+/* SLIDE TO START */
+.slide-track{
+position:relative;
+height:62px;
+width:100%;
+max-width:360px;
+margin:25px auto 0;
+padding:5px;
+border-radius:40px;
+background:#ffe0d2;
+border:1px solid #ffd0bd;
+display:flex;
+align-items:center;
+touch-action:pan-y;
+user-select:none;
+-webkit-user-select:none;
+overflow:hidden;
+}
+.slide-label{
+position:absolute;
+left:65px;
+right:10px;
+text-align:center;
+font-size:12px;
+font-weight:bold;
+color:#a75a40;
+pointer-events:none;
+letter-spacing:.3px;
+}
+.slide-handle{
+position:relative;
+z-index:2;
+width:50px;
+height:50px;
+flex-shrink:0;
+border-radius:50%;
+border:0;
+background:var(--orange);
+color:white;
+font-size:27px;
+display:grid;
+place-items:center;
+box-shadow:0 4px 12px #e83d1050;
+cursor:grab;
+touch-action:none;
+animation:slideHint 1.5s ease-in-out infinite;
+}
+.slide-handle.dragging{
+cursor:grabbing;
+animation:none;
+}
+.slide-track.done .slide-handle{
+animation:none;
+}
+@keyframes slideHint{
+0%,100%{transform:translateX(0)}
+50%{transform:translateX(9px)}
+}
+.slide-track.done{
+background:#dff5e9;
+border-color:#b6e8ce;
+}
+.slide-track.done .slide-label{color:#21865b}
+
+/* RESPONSIVE */
+@media(min-width:650px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.food img{height:185px}
+.hero{min-height:270px}
+}
+@media(min-width:950px){
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.food img{height:205px}
+}
+@media(max-width:430px){
+.page{padding-left:4%;padding-right:4%}
+.top{padding-left:4%;padding-right:4%;gap:9px}
+.brand{font-size:20px}
+.hero{
+min-height:195px;
+padding:18px;
+}
+.hero-copy{
+width:64%;
+max-width:64%;
+padding-right:12px;
+}
+.hero h1{font-size:24px}
+.hero p{font-size:12px}
+.hero img{
+width:35%;
+right:0;
+height:100%;
+}
+.cats{grid-template-columns:repeat(3,1fr)}
+.food img{height:125px}
+.info{padding:8px}
+.info h3{font-size:12px}
+.add{padding:7px 8px}
+.cartline{grid-template-columns:58px minmax(0,1fr) auto;gap:8px}
+.cartline img{width:58px;height:60px}
+.order-card{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){
+.welcome.show,.welcome.closing,.welcome.show .welcomein,
+.welcome.closing .welcomein,.slide-handle{
+animation:none!important;
+}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="top">
+<div class="brandbox">
+<div class="brand">Kahf Food Club<span>.</span></div>
+<button class="address" id="addressTop">
+<small>DELIVER TO · TAP TO EDIT</small>
+<b id="addressLabel">Add delivery address</b>
+</button>
+</div>
+<button class="avatar" id="headerAvatar" onclick="navigate('account')">👤</button>
+</header>
+
+<main>
+
+<section class="page active" id="homePage">
+<div class="searchrow">
+<label class="searchbox">
+⌕
+<input id="search" placeholder="Search burgers, pizza, fries..." autocomplete="off">
+<button id="clear" type="button">×</button>
+</label>
+<button class="filter" id="searchGo" aria-label="Search">⌕</button>
+</div>
+
+<div class="hero">
+<div class="hero-copy">
+<span class="eyebrow">WELCOME TO Kahf Food Club</span>
+<h1>Your favourite food, delivered.</h1>
+<p>Fresh bites, great taste and special deals.</p>
+<button class="pill" onclick="navigate('offers')">Get offers →</button>
+</div>
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=85" alt="Fresh burger" loading="eager">
+</div>
+
+<div class="head">
+<div><small>EXPLORE</small><h2>Categories</h2></div>
+<button class="link" onclick="navigate('categories')">See all →</button>
+</div>
+<div class="cats" id="homeCats"></div>
+
+<div class="head">
+<div><small>FRESH & TASTY</small><h2 id="homeFoodHeading">Popular food</h2></div>
+<button class="link" onclick="setCategory('All')">See all →</button>
+</div>
+<div class="grid" id="homeGrid"></div>
+<div class="empty" id="homeNoResults" hidden>No matching food found.</div>
+</section>
+
+<section class="page" id="categoriesPage">
+<div class="title">
+<small>FIND YOUR CRAVING</small>
+<h1>All categories</h1>
+<p>Choose a category to see its menu.</p>
+</div>
+<div class="cats" id="allCats"></div>
+</section>
+
+<section class="page" id="menuPage">
+<div class="title">
+<small>MADE FRESH FOR YOU</small>
+<h1 id="menuTitle">Our menu</h1>
+<p id="menuSub">Choose your favourites.</p>
+</div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="menuGrid"></div>
+<div class="empty" id="noResults" hidden>No matching food found.</div>
+</section>
+
+<section class="page" id="offersPage">
+<div class="title">
+<small>GOOD FOOD, GREAT DEALS</small>
+<h1>Special offers</h1>
+<p>Something tasty for every occasion.</p>
+</div>
+<div class="offer">
+<div><b>FIRST ORDER</b><h2>40% OFF</h2>
+<p>Welcome offer for your first order.</p>
+<button class="add" onclick="setCategory('All')">Explore menu</button></div>
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500" alt="Burger">
+</div>
+<div class="offer">
+<div><b>WEEKEND DEAL</b><h2>Special deal</h2>
+<p>Ask about today's specials.</p></div>
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Pizza">
+</div>
+</section>
+
+<section class="page" id="cartPage">
+<div class="title">
+<small>YOUR SELECTION</small><h1>Your cart</h1>
+<p>Review items, extras and quantities.</p>
+</div>
+<div id="cartList"></div>
+<div class="summary" id="summary"></div>
+</section>
+
+<section class="page" id="accountPage">
+<div class="title">
+<small>YOUR DETAILS</small><h1>My account</h1>
+<p>Manage your profile and contact details.</p>
+</div>
+<div class="profile">
+<div class="profilephoto" id="accountPhoto">👤</div>
+<h2 id="profileName">Food Lover</h2>
+<p id="profileEmail">No email saved</p>
+<div class="profileactions">
+<button onclick="photoPicker()">Change photo</button>
+<button onclick="removePhoto()">Remove photo</button>
+</div>
+</div>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<button class="setting" onclick="accountModal()">✉️ &nbsp; Edit name and email</button>
+<button class="setting" onclick="addressModal()">📍 &nbsp; Saved delivery address</button>
+<button class="setting" onclick="navigate('orders')">📦 &nbsp; My orders</button>
+</section>
+
+<section class="page" id="ordersPage">
+<div class="title">
+<small>ORDER HISTORY</small><h1>My orders</h1>
+<p>Manage your previous orders.</p>
+</div>
+<div id="orders"></div>
+</section>
+
+<section class="page" id="detailPage">
+<button class="detailback" onclick="navigate(backPage)">← Back</button>
+<div class="detail" id="detail"></div>
+</section>
+
+</main>
+
+<nav class="bottom">
+<button class="nav active" data-page="home" onclick="goHome()"><span>⌂</span>Home</button>
+<button class="nav" data-page="menu" onclick="openSearchPage()"><span>⌕</span>Search</button>
+<button class="cartnav" onclick="navigate('cart')">▣<i class="badge" id="badge">0</i></button>
+<button class="nav" data-page="orders" onclick="navigate('orders')"><span>▤</span>Orders</button>
+<button class="nav" data-page="account" onclick="navigate('account')"><span>♙</span>Account</button>
+</nav>
+</div>
+
+<div class="modalback" id="modalBack">
+<div class="modal" id="modal"></div>
+</div>
+
+<div class="welcome" id="welcome">
+<div class="welcomein">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=900&q=85" alt="Welcome">
+<h1>Good food. Good mood.</h1>
+<p>Welcome to Kahf Food Club. Explore your favourites and get them delivered fresh.</p>
+
+<div class="slide-track" id="slideTrack" role="slider"
+tabindex="0" aria-label="Slide right to get started"
+aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<span class="slide-label" id="slideLabel">Slide to get started</span>
+<button class="slide-handle" id="slideHandle" type="button"
+aria-label="Slide right to get started">➜</button>
+</div>
+</div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER="923361431068";
+const DELIVERY_FEE=50;
+const FALLBACK_IMAGE="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600";
+
+const P=[
+["zinger","Zinger Burger","Burger",650,"Crispy chicken fillet, lettuce and creamy signature sauce.","https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=800"],
+["cheese","Cheese Burger","Burger",750,"Juicy burger with melted cheese and house sauce.","https://images.unsplash.com/photo-1568901346375-23c9450c58bd?w=800"],
+["double","Double Beef Burger","Burger",950,"Two beef patties, double cheese and smoky sauce.","https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=800"],
+["crispy","Crispy Chicken Burger","Burger",700,"Golden crispy chicken with fresh lettuce.","https://images.unsplash.com/photo-1550547660-d9450f859349?w=800"],
+["bbqburger","BBQ Beef Burger","Burger",850,"Smoky BBQ beef burger with special sauce.","https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800"],
+["shahi","Shahi Pizza L","Pizza",1800,"Chicken, vegetables, cheese and our special sauce.","https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800"],
+["peri","Peri Peri Deep Dish Pizza L","Pizza",1950,"Deep dish pizza with peri peri chicken and cheesy crust.","https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800"],
+["extreme","Taunsa Extreme Pizza L","Pizza",2100,"Loaded with chicken, vegetables and spicy sauce.","https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800"],
+["fajita","Chicken Fajita Pizza L","Pizza",1750,"Chicken fajita with capsicum, onion and cheese.","https://images.unsplash.com/photo-1579751626657-72bc17010498?w=800"],
+["tikka","Chicken Tikka Pizza L","Pizza",1700,"Traditional chicken tikka flavour with cheese.","https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=800"],
+["pepperoni","Pepperoni Pizza L","Pizza",1900,"Classic pepperoni pizza with melted cheese.","https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800"],
+["sandwich","Mexican Sandwich","Sandwich",780,"Mexican chicken sandwich with crunchy vegetables.","https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=800"],
+["club","Club Sandwich","Sandwich",750,"Triple-layer sandwich with chicken and egg.","https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800"],
+["grilled","Grilled Chicken Sandwich","Sandwich",820,"Grilled chicken, cheese and creamy sauce.","https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=800"],
+["fries","Mayo Garlic Fries","Fries",420,"Golden crispy fries with creamy garlic mayo.","https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800"],
+["loaded","Loaded Cheese Fries","Fries",550,"Crispy fries topped with cheese and sauces.","https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=800"],
+["nuggets","Chicken Nuggets","Sides",480,"Crispy chicken nuggets served with dip.","https://images.unsplash.com/photo-1562967914-608f82629710?w=800"],
+["wings","Hot Wings","Sides",650,"Spicy crispy chicken wings.","https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=800"],
+["salad","Garden Fresh Salad","Salad",550,"Fresh greens, cucumber, tomatoes and dressing.","https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800"],
+["caesar","Chicken Caesar Salad","Salad",750,"Fresh salad with grilled chicken.","https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800"],
+["sushi","Sushi Platter","Sushi",1450,"A colourful platter of sushi rolls.","https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800"],
+["cake","Chocolate Cake","Dessert",500,"Soft chocolate cake with rich chocolate cream.","https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800"],
+["brownie","Chocolate Brownie","Dessert",350,"Rich chocolate brownie.","https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800"],
+["icecream","Ice Cream","Dessert",300,"Cold and creamy ice cream.","https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=800"],
+["drink","Mint Lemonade","Drinks",250,"Refreshing lemon drink with mint.","https://images.unsplash.com/photo-1513558161293-c5a8c5e5b6a9?w=800"],
+["cola","Cold Drink","Drinks",150,"Chilled soft drink.","https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=800"],
+["coffee","Cold Coffee","Drinks",350,"Smooth and refreshing cold coffee.","https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"],
+["tea","Hot Tea","Drinks",120,"Freshly brewed hot tea.","https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800"]
+];
+
+const C=[
+["Burger","🍔"],["Pizza","🍕"],["Sandwich","🥪"],
+["Fries","🍟"],["Sides","🍗"],["Salad","🥗"],
+["Sushi","🍣"],["Dessert","🍰"],["Drinks","🥤"]
+];
+
+const X=[
+["cheese","Extra Cheese",100],
+["jalapeno","Extra Jalapeño",100],
+["spicy","Extra Spicy",50],
+["egg","Add Egg",120]
+];
+
+const STORE="kahf-food-v2";
+const VIEW_STORE="kahf-food-view-v1";
+const fresh=()=>({cart:[],address:"",phone:"",name:"",email:"",photo:"",orders:[],welcomed:false});
+
+function load(){
+try{return {...fresh(),...JSON.parse(localStorage.getItem(STORE)||"{}")}}
+catch(e){return fresh()}
+}
+function loadView(){
+try{return JSON.parse(localStorage.getItem(VIEW_STORE)||"null")||{}}
+catch(e){return {}}
+}
+
+let S=load(),cat="All",current=null,backPage="home";
+let editingCartIndex=-1,toastTimer;
+let viewState=loadView();
+let viewRestoreInProgress=false;
+let scrollSaveTimer=null;
+
+function save(){
+try{localStorage.setItem(STORE,JSON.stringify(S))}
+catch(e){toast("Storage full. Try a smaller profile photo.")}
+header();badge();
+}
+
+function saveView(){
+if(viewRestoreInProgress)return;
+let active=document.querySelector(".page.active");
+let page=active?active.id.replace("Page",""):"home";
+viewState={
+page,
+cat,
+search:document.getElementById("search")?.value||"",
+scrollY:window.scrollY||window.pageYOffset||0,
+productId:page==="detail"&&current?current[0]:null,
+backPage,
+editingCartIndex:page==="detail"?editingCartIndex:-1
+};
+try{localStorage.setItem(VIEW_STORE,JSON.stringify(viewState))}
+catch(e){}
+}
+
+function cash(n){return "Rs. "+Number(n).toLocaleString("en-PK")}
+function safe(s){
+return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+}
+function toast(t){
+let e=document.getElementById("toast");
+if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}
+e.textContent=t;
+e.style.cssText="position:fixed;z-index:50;bottom:100px;left:50%;transform:translateX(-50%);background:#191919;color:white;padding:12px 18px;border-radius:25px;font-size:13px;box-shadow:0 5px 20px #0002";
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>e.style.display="none",1800);
+e.style.display="block";
+}
+
+function header(){
+document.getElementById("addressLabel").textContent=S.address||"Add delivery address";
+document.getElementById("headerAvatar").innerHTML=S.photo?`<img src="${S.photo}" alt="Profile">`:"👤";
+}
+function renderAccount(){
+document.getElementById("profileName").textContent=S.name||"Food Lover";
+document.getElementById("profileEmail").textContent=S.email||"No email saved";
+document.getElementById("accountPhoto").innerHTML=S.photo?`<img src="${S.photo}" alt="Profile">`:"👤";
+}
+function photoPicker(){document.getElementById("photoFile").click()}
+let selectedPhoto="";
+document.getElementById("photoFile").addEventListener("change",function(){
+const file=this.files[0];if(!file)return;
+if(!file.type.startsWith("image/"))return toast("Please select an image");
+if(file.size>15*1024*1024)return toast("Choose an image smaller than 15 MB");
+const reader=new FileReader();
+reader.onload=e=>{
+const img=new Image();
+img.onload=()=>{
+let canvas=document.createElement("canvas");canvas.width=400;canvas.height=400;
+let ctx=canvas.getContext("2d"),ratio=Math.max(400/img.width,400/img.height);
+let w=img.width*ratio,h=img.height*ratio;
+ctx.drawImage(img,(400-w)/2,(400-h)/2,w,h);
+selectedPhoto=canvas.toDataURL("image/jpeg",.82);openPhotoEditor();
+};
+img.src=e.target.result;
+};
+reader.readAsDataURL(file);this.value="";
+});
+function openPhotoEditor(){
+openModal(`<h2>Adjust profile photo</h2><p>Your image is cropped into a circular profile picture.</p>
+<div class="photo-preview"><img id="previewPhoto" src="${selectedPhoto}"></div>
+<label class="field"><span>Zoom</span><input type="range" min="1" max="2" step=".05" value="1" id="photoZoom"></label>
+<div class="actions"><button class="cancel" onclick="closeModal()">Cancel</button><button class="confirm" onclick="confirmPhoto()">Save photo</button></div>`);
+document.getElementById("photoZoom").addEventListener("input",e=>{
+document.getElementById("previewPhoto").style.transform=`scale(${e.target.value})`;
+});
+}
+function confirmPhoto(){S.photo=selectedPhoto;save();renderAccount();closeModal();toast("Profile photo updated")}
+function removePhoto(){if(!S.photo)return toast("No profile photo");S.photo="";save();renderAccount();toast("Profile photo removed")}
+
+function badge(){
+let n=S.cart.reduce((a,x)=>a+x.qty,0),e=document.getElementById("badge");
+e.textContent=n;e.classList.toggle("show",n>0);
+}
+
+/* PAGE NAVIGATION WITH REFRESH PERSISTENCE */
+function navigate(page){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+let el=document.getElementById(page+"Page");
+if(!el)return;
+el.classList.add("active");
+document.querySelectorAll("[data-page]").forEach(x=>{
+x.classList.toggle("active",x.dataset.page===page);
+});
+if(page==="cart")renderCart();
+if(page==="orders")renderOrders();
+if(page==="account")renderAccount();
+
+window.scrollTo(0,0);
+document.documentElement.scrollTop=0;
+document.body.scrollTop=0;
+
+viewState={
+page,
+cat,
+search:document.getElementById("search").value||"",
+scrollY:0,
+productId:page==="detail"&&current?current[0]:null,
+backPage,
+editingCartIndex:page==="detail"?editingCartIndex:-1
+};
+try{localStorage.setItem(VIEW_STORE,JSON.stringify(viewState))}
+catch(e){}
+}
+
+function goHome(){document.getElementById("search").value="";renderHome();navigate("home")}
+function openSearchPage(){document.getElementById("search").value="";cat="All";navigate("menu");renderMenu()}
+
+function catIcon(c){return(C.find(x=>x[0]===c)||["","🍽️"])[1]}
+function catBtn(c){return `<button class="cat" onclick="setCategory('${c}')"><i>${catIcon(c)}</i><b>${c}</b></button>`}
+function productCount(id){return S.cart.filter(x=>x.pid===id).reduce((a,x)=>a+x.qty,0)}
+
+function productCard(p){
+let n=productCount(p[0]);
+return `<article class="food" onclick="openProduct('${p[0]}')">
+<img src="${p[5]}" alt="${safe(p[1])}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_IMAGE">
+<div class="info"><h3>${safe(p[1])}</h3><div class="meta">⭐ 4.8 · ${p[2]}</div>
+<div class="foot"><span class="price">${cash(p[3])}<small class="times" data-count="${p[0]}">${n?"×"+n:""}</small></span>
+<button class="add" onclick="event.stopPropagation();addItem('${p[0]}')">+ Add</button></div>
+</div></article>`;
+}
+function renderHome(){
+document.getElementById("homeCats").innerHTML=C.slice(0,6).map(x=>catBtn(x[0])).join("");
+document.getElementById("allCats").innerHTML=C.map(x=>catBtn(x[0])).join("");
+renderHomeSearch();
+}
+function renderHomeSearch(){
+let q=document.getElementById("search").value.trim().toLowerCase();
+let list=P.filter(p=>!q||p.slice(1,3).join(" ").toLowerCase().includes(q)||p[4].toLowerCase().includes(q));
+document.getElementById("homeFoodHeading").textContent=q?"Search results":"Popular food";
+document.getElementById("homeGrid").innerHTML=(q?list:P.slice(0,6)).map(productCard).join("");
+document.getElementById("homeNoResults").hidden=!!list.length;
+}
+
+function renderMenu(){
+let q=document.getElementById("search").value.trim().toLowerCase();
+let list=P.filter(p=>(cat==="All"||p[2]===cat)&&(!q||p.slice(1,3).join(" ").toLowerCase().includes(q)||p[4].toLowerCase().includes(q)));
+document.getElementById("menuTitle").textContent=cat==="All"?"Our menu":cat+" menu";
+document.getElementById("menuSub").textContent=q?'Search results for "'+q+'"':"Choose your favourites.";
+document.getElementById("menuGrid").innerHTML=list.map(productCard).join("");
+document.getElementById("noResults").hidden=!!list.length;
+
+const chips=document.getElementById("chips");
+chips.innerHTML=["All",...C.map(x=>x[0])].map(c=>`
+<button data-category="${c}" class="${cat===c?"on":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
+
+const activeChip=chips.querySelector(".on");
+if(activeChip){
+const targetLeft=activeChip.offsetLeft-(chips.clientWidth-activeChip.offsetWidth)/2;
+chips.scrollTo({
+left:Math.max(0,targetLeft),
+behavior:"smooth"
+});
+}
+}
+
+function setCategory(c){
+cat=c;
+document.getElementById("search").value="";
+navigate("menu");
+renderMenu();
+}
+
+/* ADD TO CART */
+function addItem(pid,extras=[],note=""){
+let key=pid+"|"+extras.map(x=>x.id).sort().join(",")+"|"+note.trim();
+let lineIndex=S.cart.findIndex(x=>x.key===key);
+if(lineIndex>=0){
+let line=S.cart.splice(lineIndex,1)[0];
+line.qty++;
+S.cart.unshift(line);
+}else{
+S.cart.unshift({
+key,
+pid,
+qty:1,
+extras:extras.map(x=>({...x})),
+note:note.trim()
+});
+}
+save();
+document.querySelectorAll(`[data-count="${pid}"]`).forEach(e=>{
+e.textContent="×"+productCount(pid);
+});
+toast("Added to cart ✓");
+}
+
+/* PRODUCT DETAILS AND CART EDITING */
+function openProduct(id,editIndex=-1){
+let p=P.find(x=>x[0]===id);if(!p)return;
+backPage=document.querySelector(".page.active").id.replace("Page","");
+current=p;editingCartIndex=editIndex;
+let old=editIndex>=0?S.cart[editIndex]:null;
+document.getElementById("detail").innerHTML=`
+<img class="detailimg" src="${p[5]}" alt="${safe(p[1])}" onerror="this.onerror=null;this.src=FALLBACK_IMAGE">
+<h1>${safe(p[1])}</h1>
+<div class="detailprice" id="dprice">${cash(p[3])}</div>
+<p class="desc">${safe(p[4])}</p>
+<div class="extrasbox"><h3>Add extra additional</h3>
+${X.map(x=>`<label class="extra"><input type="checkbox" data-x="${x[0]}" ${old&&old.extras.some(z=>z.id===x[0])?"checked":""} onchange="updateExtraPrice()"><b>${x[1]}</b><span>+ ${cash(x[2])}</span></label>`).join("")}
+<h3 style="margin:12px 0">Add notes</h3>
+<textarea class="note" id="itemNote" placeholder="Write your notes...">${old?safe(old.note):""}</textarea>
+</div>
+<div class="detailbar"><b id="dtotal">${cash(p[3]+(old?old.extras.reduce((a,x)=>a+x.price,0):0))}</b>
+<button class="add" onclick="addFromDetail()">${old?"Update cart item":"Add to cart"}</button></div>`;
+navigate("detail");
+}
+function chosen(){
+return [...document.querySelectorAll("[data-x]:checked")].map(e=>{
+let x=X.find(z=>z[0]===e.dataset.x);return{id:x[0],name:x[1],price:x[2]};
+});
+}
+function updateExtraPrice(){
+let n=current[3]+chosen().reduce((a,x)=>a+x.price,0);
+document.getElementById("dprice").textContent=cash(n);
+document.getElementById("dtotal").textContent=cash(n);
+}
+function addFromDetail(){
+let extras=chosen(),note=document.getElementById("itemNote").value.trim();
+if(editingCartIndex>=0){
+let old=S.cart[editingCartIndex];
+old.extras=extras;old.note=note;
+old.key=old.pid+"|"+extras.map(x=>x.id).sort().join(",")+"|"+note;
+S.cart.splice(editingCartIndex,1);
+S.cart.unshift(old);
+save();
+toast("Cart item updated ✓");
+}else{
+addItem(current[0],extras,note);
+}
+editingCartIndex=-1;
+navigate(backPage);
+}
+function unit(l){return P.find(p=>p[0]===l.pid)[3]+l.extras.reduce((a,x)=>a+x.price,0)}
+
+function renderCart(){
+let el=document.getElementById("cartList"),sumEl=document.getElementById("summary");
+if(!S.cart.length){
+el.innerHTML=`<div class="empty">🛒<b>Your cart is empty</b>Add your favourite food from the menu.</div>`;
+sumEl.innerHTML=`<button class="checkout" onclick="setCategory('All')">Explore menu</button>`;
+return;
+}
+el.innerHTML=S.cart.map((l,i)=>{
+let p=P.find(x=>x[0]===l.pid);
+if(!p)return "";
+return `<div class="cartline">
+<img src="${p[5]}" alt="${safe(p[1])}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_IMAGE">
+<div>
+<h3>${safe(p[1])}</h3>
+<b>${cash(unit(l))} <small class="times">×${l.qty}</small></b>
+${l.extras.length?`<div class="extras"><b>Added extras:</b><br>${l.extras.map(x=>safe(x.name)+" = "+cash(x.price)).join("<br>")}</div>`:""}
+${l.note?`<div class="extras"><b>Note:</b> ${safe(l.note)}</div>`:""}
+<div class="qty">
+<button onclick="changeQty(${i},-1)">−</button>
+<b>${l.qty}</b>
+<button onclick="changeQty(${i},1)">+</button>
+<button onclick="removeItem(${i})">×</button>
+</div>
+<button class="edit-item" onclick="openProduct('${l.pid}',${i})">✎ Edit item</button>
+</div>
+<b>${cash(unit(l)*l.qty)}</b>
+</div>`;
+}).join("");
+let sub=S.cart.reduce((a,l)=>a+unit(l)*l.qty,0);
+sumEl.innerHTML=`<div class="sum"><span>Subtotal</span><b>${cash(sub)}</b></div>
+<div class="sum"><span>Delivery fee</span><b>${cash(DELIVERY_FEE)}</b></div>
+<div class="sum total"><span>Total</span><b>${cash(sub+DELIVERY_FEE)}</b></div>
+<button class="checkout" onclick="checkout()">Proceed to order & WhatsApp →</button>`;
+}
+function changeQty(i,n){
+S.cart[i].qty+=n;
+if(S.cart[i].qty<=0)S.cart.splice(i,1);
+save();
+renderCart();
+}
+function removeItem(i){S.cart.splice(i,1);save();renderCart()}
+
+/* MODALS */
+let modalScrollPosition=0;
+
+function openModal(h){
+const modalBack=document.getElementById("modalBack");
+document.getElementById("modal").innerHTML=h;
+if(!modalBack.classList.contains("show")){
+modalScrollPosition=window.scrollY||window.pageYOffset;
+document.body.style.position="fixed";
+document.body.style.top=`-${modalScrollPosition}px`;
+document.body.style.left="0";
+document.body.style.right="0";
+document.body.style.width="100%";
+document.body.style.overflow="hidden";
+}
+modalBack.classList.add("show");
+}
+function closeModal(){
+const modalBack=document.getElementById("modalBack");
+modalBack.classList.remove("show");
+document.body.style.position="";
+document.body.style.top="";
+document.body.style.left="";
+document.body.style.right="";
+document.body.style.width="";
+document.body.style.overflow="";
+window.scrollTo(0,modalScrollPosition);
+}
+
+function addressModal(){
+openModal(`<h2>Saved delivery address</h2><p>This is your main saved address.</p>
+<label class="field"><span>Full address</span><textarea id="ma" rows="3">${safe(S.address)}</textarea></label>
+<div class="actions"><button class="cancel" onclick="closeModal()">Cancel</button><button class="confirm" onclick="saveAddress()">Save address</button></div>`);
+}
+function saveAddress(){
+let a=document.getElementById("ma").value.trim();
+if(!a)return toast("Enter your address");
+S.address=a;save();closeModal();toast("Main address saved");
+}
+function accountModal(){
+openModal(`<h2>Account details</h2><p>Update your name and email address.</p>
+<label class="field"><span>Name</span><input id="mn" value="${safe(S.name)}"></label>
+<label class="field"><span>Email / Gmail</span><input id="me" type="email" value="${safe(S.email)}" placeholder="you@gmail.com"></label>
+<div class="actions"><button class="cancel" onclick="closeModal()">Cancel</button><button class="confirm" onclick="saveAccount()">Save</button></div>`);
+}
+function saveAccount(){
+S.name=document.getElementById("mn").value.trim();
+S.email=document.getElementById("me").value.trim();
+save();closeModal();renderAccount();toast("Profile saved");
+}
+
+/* CHECKOUT */
+function checkout(){
+if(!S.cart.length)return toast("Your cart is empty");
+openModal(`<h2>Confirm your order</h2>
+<p>Confirm the address for THIS order and your contact number for the delivery rider.</p>
+<label class="field"><span>Delivery address for this order *</span><textarea id="ca" rows="3">${safe(S.address)}</textarea></label>
+<label class="field"><span>Customer contact number *</span><input id="cp" type="tel" value="${safe(S.phone)}" placeholder="03XXXXXXXXX"></label>
+<div class="actions"><button class="cancel" onclick="closeModal()">Back</button><button class="confirm" onclick="sendOrder()">Confirm & send</button></div>`);
+}
+
+function orderItemSnapshot(l){
+let p=P.find(x=>x[0]===l.pid);
+return{
+name:p[1],
+qty:l.qty,
+extras:l.extras.map(x=>({name:x.name,price:x.price})),
+note:l.note||"",
+total:unit(l)*l.qty
+};
+}
+function formatOrderWhatsApp(items){
+return items.map(item=>{
+let s=`${item.name} (x${item.qty})`;
+if(item.extras.length){
+s+=`\n*Add extra:*`;
+item.extras.forEach(x=>s+=`\n• ${x.name} = ${cash(x.price)}`);
+}
+if(item.note)s+=`\n_[Note: ${item.note}]_`;
+s+=`\n*Item Total: ${cash(item.total)}*`;
+return s;
+}).join("\n────────────────────\n");
+}
+function sendOrder(){
+let a=document.getElementById("ca").value.trim();
+let p=document.getElementById("cp").value.trim();
+if(!a||!p)return toast("Address and phone are required");
+if(!/^[0-9+\-\s()]{7,20}$/.test(p))return toast("Enter a valid phone number");
+let items=S.cart.map(orderItemSnapshot);
+let sub=items.reduce((n,l)=>n+l.total,0);
+let total=sub+DELIVERY_FEE;
+let msg=[
+"*Kahf Foods — NEW ORDER*",
+"",
+"*Order:*",
+formatOrderWhatsApp(items),
+"",
+"Subtotal: "+cash(sub),
+"Delivery: "+cash(DELIVERY_FEE),
+"*TOTAL: "+cash(total)+"*",
+"",
+"Customer: "+(S.name||"Not provided"),
+"Contact: "+p,
+"Delivery address: "+a
+].join("\n");
+S.phone=p;
+S.orders.unshift({
+id:Date.now(),
+date:new Date().toLocaleString(),
+items,
+total,
+subtotal:sub,
+delivery:DELIVERY_FEE,
+address:a,
+phone:p
+});
+save();closeModal();
+let url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
+window.location.href=url;
+}
+
+/* ORDERS DISPLAY */
+function renderOrderItem(item,index,totalItems){
+let extras=item.extras&&item.extras.length?`
+<div class="order-item-extra"><b>Add extra:</b>
+${item.extras.map(x=>`<span class="bullet">• ${safe(x.name)} = ${cash(x.price)}</span>`).join("")}
+</div>`:"";
+let note=item.note?`<div class="order-item-note">[Note: ${safe(item.note)}]</div>`:"";
+return `<div class="order-item">
+<div class="order-item-name">${safe(item.name)} (x${item.qty})</div>
+${extras}${note}
+<div class="order-item-total">Item Total: ${cash(item.total)}</div>
+${index<totalItems-1?'<hr class="order-separator">':""}
+</div>`;
+}
+let selectedOrders=new Set();
+
+function renderOrders(){
+let el=document.getElementById("orders");
+selectedOrders.clear();
+if(!S.orders.length){
+el.innerHTML=`<div class="empty">📦<b>No orders yet</b>Your orders will appear here.</div>`;
+return;
+}
+el.innerHTML=`
+<div class="order-tools">
+<label><input type="checkbox" id="selectAllOrders" onchange="toggleAllOrders(this.checked)"> Select All</label>
+<button class="delete-selected" id="deleteSelectedBtn" onclick="deleteSelectedOrders()" disabled>Delete Selected</button>
+</div>
+<div id="orderCards">${S.orders.map((o,i)=>{
+let items=o.items||[];
+return `<div class="order-card">
+<div class="order-card-top">
+<label style="display:flex;align-items:center;gap:9px">
+<input class="order-select" type="checkbox" data-order-index="${i}" onchange="toggleOrder(${i},this.checked)">
+<span class="order-date">${safe(o.date||"")}</span>
+</label>
+</div>
+${items.length?items.map((item,j)=>renderOrderItem(item,j,items.length)).join(""):
+`<div class="order-item">${(o.lines||[]).map(safe).join("<br>")}</div>`}
+<div class="order-total">Order Total: ${cash(o.total)}</div>
+</div>`;
+}).join("")}</div>`;
+}
+
+function toggleOrder(i,checked){
+if(checked)selectedOrders.add(i);
+else selectedOrders.delete(i);
+updateOrderSelectionUI();
+}
+
+function toggleAllOrders(checked){
+selectedOrders.clear();
+
+if(checked){
+S.orders.forEach((o,i)=>selectedOrders.add(i));
+}
+
+document.querySelectorAll("[data-order-index]").forEach(e=>{
+e.checked=checked;
+});
+
+updateOrderSelectionUI();
+}
+
+function updateOrderSelectionUI(){
+let all=document.getElementById("selectAllOrders");
+let btn=document.getElementById("deleteSelectedBtn");
+if(!all||!btn)return;
+all.indeterminate=false;
+all.checked=S.orders.length>0&&selectedOrders.size===S.orders.length;
+btn.disabled=selectedOrders.size===0;
+btn.textContent=selectedOrders.size
+?`Delete Selected (${selectedOrders.size})`
+:"Delete Selected";
+}
+
+function deleteSelectedOrders(){
+if(!selectedOrders.size)return;
+let count=selectedOrders.size;
+if(!confirm(`Are you sure you want to delete ${count} selected order(s)?`))return;
+S.orders=S.orders.filter((o,i)=>!selectedOrders.has(i));
+save();
+renderOrders();
+toast(count+" order(s) deleted");
+}
+
+/* WELCOME SLIDER */
+let slideDragging=false;
+let slideStartX=0;
+let slideStartLeft=0;
+let slideCompleted=false;
+
+function finishWelcome(){
+if(S.welcomed)return;
+S.welcomed=true;
+save();
+
+const welcome=document.getElementById("welcome");
+welcome.classList.add("closing");
+
+setTimeout(()=>{
+welcome.classList.remove("show","closing");
+},450);
+}
+
+function setupWelcomeSlider(){
+const track=document.getElementById("slideTrack");
+const handle=document.getElementById("slideHandle");
+const label=document.getElementById("slideLabel");
+
+function maxLeft(){
+return Math.max(0,track.clientWidth-handle.offsetWidth-10);
+}
+function setPosition(left){
+let max=maxLeft();
+left=Math.max(0,Math.min(max,left));
+handle.style.transform=`translateX(${left}px)`;
+let progress=max?left/max:0;
+track.setAttribute("aria-valuenow",Math.round(progress*100));
+if(progress>.72){
+label.textContent="Release to get started";
+}else{
+label.textContent="Slide to get started";
+}
+return progress;
+}
+function complete(){
+if(slideCompleted)return;
+slideCompleted=true;
+track.classList.add("done");
+label.textContent="Welcome to Kahf Food Club!";
+handle.style.transform=`translateX(${maxLeft()}px)`;
+finishWelcome();
+}
+function start(e){
+if(slideCompleted)return;
+slideDragging=true;
+slideStartX=e.clientX;
+slideStartLeft=parseFloat(handle.dataset.left||"0");
+handle.classList.add("dragging");
+try{handle.setPointerCapture(e.pointerId)}catch(err){}
+e.preventDefault();
+}
+function move(e){
+if(!slideDragging)return;
+let delta=e.clientX-slideStartX;
+let left=slideStartLeft+delta;
+let progress=setPosition(left);
+handle.dataset.left=Math.max(0,Math.min(maxLeft(),left));
+if(progress>=1){
+complete();
+slideDragging=false;
+}
+}
+function end(){
+if(!slideDragging)return;
+slideDragging=false;
+handle.classList.remove("dragging");
+let left=parseFloat(handle.dataset.left||"0");
+let progress=maxLeft()?left/maxLeft():0;
+if(progress>=.72){
+complete();
+}else{
+handle.dataset.left="0";
+handle.style.transform="translateX(0)";
+track.setAttribute("aria-valuenow","0");
+label.textContent="Slide to get started";
+}
+}
+handle.addEventListener("pointerdown",start);
+handle.addEventListener("pointermove",move);
+handle.addEventListener("pointerup",end);
+handle.addEventListener("pointercancel",end);
+
+track.addEventListener("keydown",e=>{
+if(e.key==="ArrowRight"||e.key==="Enter"||e.key===" "){
+e.preventDefault();
+complete();
+}
+});
+}
+setupWelcomeSlider();
+
+/* SEARCH EVENTS */
+document.getElementById("search").addEventListener("input",()=>{
+renderHomeSearch();
+if(document.getElementById("menuPage").classList.contains("active"))renderMenu();
+saveView();
+});
+document.getElementById("searchGo").addEventListener("click",()=>{
+cat="All";navigate("menu");renderMenu();
+});
+document.getElementById("clear").addEventListener("click",()=>{
+document.getElementById("search").value="";
+renderHomeSearch();
+if(document.getElementById("menuPage").classList.contains("active"))renderMenu();
+saveView();
+document.getElementById("search").focus();
+});
+document.getElementById("search").addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+e.preventDefault();
+cat="All";
+navigate("menu");
+renderMenu();
+}
+});
+
+/* OTHER EVENTS */
+document.getElementById("addressTop").addEventListener("click",addressModal);
+document.getElementById("modalBack").addEventListener("click",e=>{
+if(e.target.id==="modalBack")closeModal();
+});
+
+/* SAVE CURRENT PAGE AND SCROLL POSITION */
+window.addEventListener("scroll",()=>{
+if(viewRestoreInProgress)return;
+clearTimeout(scrollSaveTimer);
+scrollSaveTimer=setTimeout(saveView,160);
+},{passive:true});
+
+window.addEventListener("pagehide",saveView);
+
+/* RESTORE PAGE AFTER REFRESH */
+function restoreLastView(){
+let saved=viewState||{};
+let allowed=["home","categories","menu","offers","cart","account","orders","detail"];
+let page=allowed.includes(saved.page)?saved.page:"home";
+
+cat=saved.cat||"All";
+document.getElementById("search").value=saved.search||"";
+
+renderHome();
+renderMenu();
+renderAccount();
+
+if(page==="detail"&&saved.productId&&P.some(p=>p[0]===saved.productId)){
+let editIndex=Number.isInteger(saved.editingCartIndex)?saved.editingCartIndex:-1;
+if(editIndex>=S.cart.length)editIndex=-1;
+
+openProduct(saved.productId,editIndex);
+backPage=allowed.includes(saved.backPage)?saved.backPage:"home";
+}else{
+navigate(page);
+}
+
+viewRestoreInProgress=true;
+
+let y=Math.max(0,Number(saved.scrollY)||0);
+requestAnimationFrame(()=>{
+requestAnimationFrame(()=>{
+window.scrollTo(0,y);
+viewRestoreInProgress=false;
+saveView();
+});
+});
+}
+
+/* INITIALIZE */
+header();
+badge();
+restoreLastView();
+
+if(!S.welcomed){
+document.getElementById("welcome").classList.add("show");
+}
+</script>
+</body>
+</html>
